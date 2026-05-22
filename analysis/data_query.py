@@ -4,15 +4,15 @@ import pandas as pd
 conn = sqlite3.connect('ecommerce.db')
 
 query = """
-select channel, round(avg(gross_revenue),1) as average_order_value, round(avg(profit),1) as average_profit, round((sum(if(returned = 'Yes',1.0)) / count(*)) * 100, 1) as return_rate
-from orders 
-group by channel
-order by average_profit desc
+select platform, round(avg(spend),1) as average_spend, round(avg(revenue_attributed),1) as average_revenue, round(avg(cpc),2) as average_cpc, round(avg(cpa),2) as average_cpa,
+round(avg(roas),2) as average_roas
+from marketing 
+group by platform
+order by average_roas desc
 """
 
 df = pd.read_sql(query, conn)
 
-df.to_csv('source/channel_analysis_summary.csv', index=False)
-df.to_sql('channel_analysis_summary.csv',conn, if_exists='replace', index=False)
+df.to_csv('source/marketing_roi.csv', index=False)
 
-print('saved')
+print('files saved')
